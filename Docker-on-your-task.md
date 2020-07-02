@@ -21,8 +21,10 @@ If you have `docker` installed, you can test your image with the following comma
 docker build -t some-tag:some-version .
 
 # run a container from your image
-docker run --rm -ti some-tag:some-version
+docker run --rm -e PORT=3000 -p 3000:3000 -ti some-tag:some-version
 ```
+
+The last command will run a container from your image, entirely removing the container (`--rm`) after it finishes, passing the `PORT` environment variable with value `3000` (`-e PORT=3000`; you can pass additional environment variables by adding additional `-e` arguments with other `NAME=VALUE` value), mapping your machine's port 3000 to the container port 3000 (`-p 3000:3000`, so you can see your container's exposed port when you request `http://localhost:3000` on your machine) and making the container able to listen to your keyboard (`-ti`) so you can, for example, `Ctrl+C` it to finish its execution (normally needed to close a running server in foreground, for example).
 
 ## Node.js
 
