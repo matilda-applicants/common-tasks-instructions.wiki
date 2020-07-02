@@ -53,3 +53,12 @@ Expand the middle line (the one starting with `docker logs`) and you'll see the 
 
 ![failed test log](https://user-images.githubusercontent.com/632782/86409766-879c5d80-bc87-11ea-902f-cb653b78999a.png)
 
+You will also be able to see any logs that your own app outputs. Locate these lines:
+
+![app logs](https://user-images.githubusercontent.com/632782/86409868-b3b7de80-bc87-11ea-800e-084c93ca183a.png)
+
+Again, open the middle one (starting with `docker logs`) and you will see your app logs.
+
+## Questions?
+
+If you have any questions, you can reach us at candidates@matildaexp.com.
