@@ -151,3 +151,49 @@ COPY . .
 # also include when running the container
 CMD python manage.py runserver 0.0.0.0:$PORT
 ```
+
+## Go
+
+```Dockerfile
+# Or another version, or latest
+FROM golang:1.19-alpine
+
+# Directory inside the container where your app will live.
+# You probably won't need to change this
+WORKDIR /app
+
+# This will export the PORT environment variable to your application.
+# It has 12345 as a default value, but when running the container we might pass
+# any other port. You shouldn't need to change this
+ENV PORT 12345
+
+# This will export the SUGGESTION_NUMBER environment variable to your application.
+# It has 10 as a default value, but when running the container we might pass
+# any other value
+ENV SUGGESTION_NUMBER 10
+
+# TODO: you might need to add other env variables depending on the libraries you are using
+# For example, you might need to add the HOST variable to let your app answer to hosts other than localhost
+
+# Avoid changing this; it will expose the port so
+# other containers can connect to your app.
+EXPOSE $PORT
+
+# Initially copy just the files needed to get the dependencies.
+# This will take advantage of caching a docker layer that has the dependencies
+# installed, independently of whether the rest of the code changes.
+COPY go.mod ./
+COPY go.sum ./
+RUN go mod download
+
+# Now we copy the rest of the code
+COPY . .
+
+# Compiling the whole project. You probably need to change this depending on how
+# you build your project. The same command you run locally should also work here
+RUN go build -o main
+
+# Command to run the project, you will probably also need to change this.
+# The same command you use locally should also work here.
+CMD [ "./main" ]
+```
