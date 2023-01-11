@@ -45,19 +45,17 @@ Click on the "Details" link and you will be taken to the CI webpage for that bui
 
 There is a lot of information related to how the tests are built and run, so you can ignore most of the stuff except two lines that will give you what you will find useful.
 
-To get the tests results details (which tests failed and which ones didn't) locate the following lines:
+To get the tests results details (which tests failed and which ones didn't) locate the following line and expand it:
 
-![test logs](https://user-images.githubusercontent.com/632782/86409672-57ed5580-bc87-11ea-9af2-b8e347c266e2.png)
+![test logs](https://user-images.githubusercontent.com/90652728/211693134-a2d0ad9f-e081-4d46-8dae-04e8e3edb223.png)
 
-Expand the middle line (the one starting with `docker logs`) and you'll see the tests output. For example, you will be able to see a failed test like this one:
+For example, you will be able to see a failed test like this one:
 
 ![failed test log](https://user-images.githubusercontent.com/632782/86409766-879c5d80-bc87-11ea-902f-cb653b78999a.png)
 
-You will also be able to see any logs that your own app outputs. Locate these lines:
+You will also be able to see any logs that your own app outputs. Locate this line and expand it:
 
-![app logs](https://user-images.githubusercontent.com/632782/86409868-b3b7de80-bc87-11ea-800e-084c93ca183a.png)
-
-Again, open the middle one (starting with `docker logs`) and you will see your app logs.
+![app logs](https://user-images.githubusercontent.com/90652728/211693212-04b055f2-8500-4fc7-8ca1-d1f7d76a4153.png)
 
 ## Questions?
 
